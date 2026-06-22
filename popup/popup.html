@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>WhatsApp 翻译助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00a5f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <path d="m9 11 2 2 4-4" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="title-block">
+        <h1>WhatsApp 翻译助手</h1>
+        <p class="subtitle">自动翻译 · 一键替换 · AI 润色</p>
+      </div>
+    </header>
+
+    <main class="popup-body">
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">自动翻译收到的消息</div>
+          <div class="setting-desc">对方发来的非中文消息将自动追加中文译文</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoTranslate">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">显示源语言标签</div>
+          <div class="setting-desc">在译文前显示 [日语 → 中文] 之类的来源</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showSourceLang">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row column">
+        <div class="setting-info">
+          <div class="setting-label">发送时翻译目标语言</div>
+          <div class="setting-desc">"自动检测" 表示根据对方最近一条消息判断；如自动检测不准，可在此手动锁定</div>
+        </div>
+        <select id="defaultOutgoingLang" class="select">
+          <option value="auto">自动检测（推荐）</option>
+          <option value="en">英语</option>
+          <option value="ja">日语</option>
+          <option value="ko">韩语</option>
+          <option value="ru">俄语</option>
+          <option value="fr">法语</option>
+          <option value="de">德语</option>
+          <option value="es">西班牙语</option>
+          <option value="ar">阿拉伯语</option>
+          <option value="th">泰语</option>
+          <option value="vi">越南语</option>
+          <option value="pt">葡萄牙语</option>
+          <option value="it">意大利语</option>
+        </select>
+      </div>
+
+      <div class="setting-row column">
+        <div class="setting-info">
+          <div class="setting-label">手动锁定对方语言</div>
+          <div class="setting-desc">⚠️ 自动检测有误时强烈建议使用！锁定后所有翻译都按此语言，不再误判</div>
+        </div>
+        <select id="lockedTargetLang" class="select">
+          <option value="auto">不锁定（使用自动检测）</option>
+          <option value="en">英语</option>
+          <option value="ja">日语</option>
+          <option value="ko">韩语</option>
+          <option value="ru">俄语</option>
+          <option value="fr">法语</option>
+          <option value="de">德语</option>
+          <option value="es">西班牙语</option>
+          <option value="ar">阿拉伯语</option>
+          <option value="th">泰语</option>
+          <option value="vi">越南语</option>
+          <option value="pt">葡萄牙语</option>
+          <option value="it">意大利语</option>
+          <option value="hi">印地语</option>
+        </select>
+      </div>
+
+      <div class="status-card" id="aiStatus">
+        <div class="status-icon" id="aiStatusIcon">●</div>
+        <div class="status-text">
+          <div class="status-title" id="aiStatusTitle">AI Key 状态</div>
+          <div class="status-desc" id="aiStatusDesc">检查中…</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="openOptions">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        配置 AI Key 与润色设置
+      </button>
+
+      <button class="btn-secondary" id="diagnoseBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="m9 14 2 2 4-4"/></svg>
+        诊断翻译问题
+      </button>
+
+      <div class="diag-result" id="diagResult" hidden></div>
+
+      <div class="help-block">
+        <div class="help-title">使用提示</div>
+        <ol>
+          <li>打开 <a href="https://web.whatsapp.com" target="_blank">web.whatsapp.com</a>，扫码登录</li>
+          <li>对方发来的非中文消息会自动追加译文</li>
+          <li>在输入框输入中文 → 点「翻译」→ 预览 → 点「替换」</li>
+          <li>点「润色」调用 AI 让文字更地道（需先配置 AI Key）</li>
+        </ol>
+        <div class="help-title" style="margin-top:10px">键盘快捷键</div>
+        <div class="shortcut-list">
+          <div><kbd>Alt</kbd>+<kbd>T</kbd> 翻译</div>
+          <div><kbd>Alt</kbd>+<kbd>R</kbd> 替换</div>
+          <div><kbd>Alt</kbd>+<kbd>P</kbd> 润色</div>
+        </div>
+        <div style="margin-top:8px;color:#8696a0;font-size:11px">如果按钮点不动，请用快捷键！</div>
+      </div>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

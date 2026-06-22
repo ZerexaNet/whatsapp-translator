@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>WhatsApp 翻译助手 - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-inner">
+        <h1>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00a5f4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp 翻译助手 · 设置
+        </h1>
+        <p class="header-desc">配置 AI API Key 以启用润色功能。Key 仅保存在浏览器本地，不会上传到任何第三方服务器。</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2 class="card-title">AI 服务商配置</h2>
+        <p class="card-desc">支持 OpenAI 及任意兼容 OpenAI Chat Completions 协议的服务商（DeepSeek、硅基流动、Together AI、Moonshot、智谱、本地 Ollama 等）。</p>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="apiKey">API Key <span class="required">*</span></label>
+            <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+            <p class="form-hint">前往服务商控制台创建，例如 <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a> / <a href="https://platform.deepseek.com/api_keys" target="_blank">DeepSeek</a>。</p>
+          </div>
+
+          <div class="form-row">
+            <label for="baseUrl">API Base URL</label>
+            <input type="text" id="baseUrl" placeholder="https://api.openai.com/v1">
+            <p class="form-hint">常见值：<code>https://api.openai.com/v1</code>、<code>https://api.deepseek.com/v1</code>、<code>https://api.siliconflow.cn/v1</code>、<code>http://localhost:11434/v1</code>（Ollama）</p>
+          </div>
+
+          <div class="form-row">
+            <label for="model">模型名称</label>
+            <input type="text" id="model" placeholder="gpt-4o-mini">
+            <p class="form-hint">推荐：<code>gpt-4o-mini</code>（OpenAI）、<code>deepseek-chat</code>（DeepSeek）、<code>Qwen/Qwen2.5-7B-Instruct</code>（硅基流动）。</p>
+          </div>
+
+          <div class="form-row">
+            <label for="polishStyle">润色风格</label>
+            <select id="polishStyle">
+              <option value="natural">自然流畅（推荐）</option>
+              <option value="formal">正式商务</option>
+              <option value="casual">口语化</option>
+            </select>
+            <p class="form-hint">影响润色时 AI 的输出风格。</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-secondary" id="testBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            测试连通性
+          </button>
+          <button class="btn-primary" id="saveBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+            保存设置
+          </button>
+        </div>
+
+        <div class="test-result" id="testResult" hidden></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">翻译源配置（可选）</h2>
+        <p class="card-desc">
+          默认使用 Google 翻译（免费、无需 Key）。如 Google 不可用，扩展会自动尝试微软、有道、MyMemory（均无需 Key）。<br>
+          如需更高质量翻译，可填入 <strong>DeepL Authentication Key</strong>（在 <a href="https://www.deepl.com/pro-api" target="_blank">DeepL 官网</a>注册免费版可获得，免费版每月 50 万字符）。
+        </p>
+
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="deeplKey">DeepL Auth Key（可选）</label>
+            <input type="password" id="deeplKey" placeholder="如 xxxxxxxxxxxxxxx:fx（免费版以 :fx 结尾）" autocomplete="off">
+            <p class="form-hint">填入后 DeepL 会作为<strong>优先</strong>翻译源。免费版 key 以 <code>:fx</code> 结尾，Pro 版无后缀。</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="saveTranslateKeysBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+            保存翻译源设置
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">服务商快速预设</h2>
+        <p class="card-desc">点击下方按钮可一键填充 Base URL 与默认模型，仍需自行填入 API Key。</p>
+        <div class="preset-grid">
+          <button class="preset-btn" data-base="https://api.openai.com/v1" data-model="gpt-4o-mini">
+            <div class="preset-name">OpenAI</div>
+            <div class="preset-meta">gpt-4o-mini</div>
+          </button>
+          <button class="preset-btn" data-base="https://api.deepseek.com/v1" data-model="deepseek-chat">
+            <div class="preset-name">DeepSeek</div>
+            <div class="preset-meta">deepseek-chat</div>
+          </button>
+          <button class="preset-btn" data-base="https://api.siliconflow.cn/v1" data-model="Qwen/Qwen2.5-7B-Instruct">
+            <div class="preset-name">硅基流动</div>
+            <div class="preset-meta">Qwen2.5-7B</div>
+          </button>
+          <button class="preset-btn" data-base="https://api.moonshot.cn/v1" data-model="moonshot-v1-8k">
+            <div class="preset-name">Moonshot</div>
+            <div class="preset-meta">moonshot-v1-8k</div>
+          </button>
+          <button class="preset-btn" data-base="https://open.bigmodel.cn/api/paas/v4" data-model="glm-4-flash">
+            <div class="preset-name">智谱 GLM</div>
+            <div class="preset-meta">glm-4-flash</div>
+          </button>
+          <button class="preset-btn" data-base="https://ark.cn-beijing.volces.com/api/v3" data-model="doubao-pro-32k">
+            <div class="preset-name">火山方舟</div>
+            <div class="preset-meta">doubao-pro-32k</div>
+          </button>
+          <button class="preset-btn" data-base="https://ark.cn-beijing.volces.com/api/coding/v3" data-model="minimax-m3">
+            <div class="preset-name">方舟Coding</div>
+            <div class="preset-meta">minimax-m3</div>
+          </button>
+          <button class="preset-btn" data-base="http://localhost:11434/v1" data-model="qwen2.5:7b">
+            <div class="preset-name">本地 Ollama</div>
+            <div class="preset-meta">qwen2.5:7b</div>
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">功能说明</h2>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>1. 自动翻译</h3>
+            <p>对方在 WhatsApp Web 中发来的非中文消息，会自动在气泡下方追加一行中文译文。源语言由 Unicode 字符集自动识别，无需配置。</p>
+          </div>
+          <div class="faq-item">
+            <h3>2. 发送时翻译</h3>
+            <p>在输入框中输入中文后，点击输入框上方的「翻译」按钮，译文会显示在预览区。目标语言默认根据对方最近一条消息自动判断，也可在弹窗中固定。点击「替换」即可将译文替换进输入框，再按回车发送。</p>
+          </div>
+          <div class="faq-item">
+            <h3>3. AI 润色</h3>
+            <p>点击「润色」按钮调用本页配置的 AI 接口，对当前输入框内容做润色。润色保留原语言（如输入中文润色为更地道的中文，输入英文润色为更地道的英文）。润色结果同样先在预览区显示，确认后点「替换」应用。</p>
+          </div>
+          <div class="faq-item">
+            <h3>4. 数据安全</h3>
+            <p>API Key 使用 Chrome 的 chrome.storage.sync 同步保存，仅在你登录的浏览器账户间同步，不会发送给扩展开发者或任何第三方。所有 AI 调用均从你的浏览器直连服务商。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

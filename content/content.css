@@ -1,0 +1,239 @@
+/* WhatsApp 翻译助手 - Content Script 样式 */
+
+/* ====== 收到消息的译文区域 ====== */
+.wa-tr-translation {
+  margin-top: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #54656f;
+  background: rgba(0, 0, 0, 0.04);
+  border-left: 3px solid #00a5f4;
+  border-radius: 6px;
+  font-family: "Segoe UI", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  word-break: break-word;
+  max-width: 100%;
+  user-select: text;
+}
+
+.wa-tr-translation.wa-tr-loading {
+  color: #8696a0;
+  font-style: italic;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.wa-tr-translation.wa-tr-error {
+  color: #d93025;
+  background: rgba(217, 48, 37, 0.06);
+  border-left-color: #d93025;
+}
+
+.wa-tr-lang-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: #667781;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.wa-tr-text {
+  display: inline;
+  color: #111b21;
+}
+
+/* ====== 输入框上方的工具栏 ====== */
+.wa-tr-toolbar {
+  margin: 0 auto;
+  padding: 6px 12px 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-top: 1px solid #e9edef;
+  background: #f0f2f5;
+  font-family: "Segoe UI", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* 强制可点击 + 高层级 + 不被 WhatsApp 遮挡 */
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.wa-tr-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.wa-tr-btn {
+  /* 关键：覆盖 WhatsApp 可能的 pointer-events:none 与 all:unset */
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent !important;
+  border-radius: 16px;
+  background: #ffffff !important;
+  color: #008069 !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  user-select: none;
+  /* 强制覆盖 WhatsApp 的样式 */
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto !important;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  min-height: 30px;
+}
+
+.wa-tr-btn:hover {
+  background: #e7f8f3 !important;
+  border-color: #00a5f4 !important;
+}
+
+.wa-tr-btn:active,
+.wa-tr-btn-active {
+  transform: scale(0.94);
+  background: #d4f0e8 !important;
+}
+
+.wa-tr-btn-translate {
+  color: #008069 !important;
+}
+
+.wa-tr-btn-replace {
+  color: #027eb5 !important;
+}
+
+.wa-tr-btn-polish {
+  color: #7c3aed !important;
+}
+
+.wa-tr-btn-polish:hover {
+  background: #f3eefe !important;
+  border-color: #7c3aed !important;
+}
+
+.wa-tr-btn-replace:hover {
+  background: #e7f4fb !important;
+  border-color: #027eb5 !important;
+}
+
+/* 防止 WhatsApp 的暗色模式覆盖 */
+.dark .wa-tr-btn,
+.web.dark .wa-tr-btn {
+  background: #2a3942 !important;
+  color: #53bdeb !important;
+}
+
+.dark .wa-tr-btn:hover,
+.web.dark .wa-tr-btn:hover {
+  background: #374249 !important;
+}
+
+/* ====== 译文/润色预览框 ====== */
+.wa-tr-preview {
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #e9edef;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 36px;
+  color: #111b21;
+  word-break: break-word;
+  position: relative;
+  z-index: 9999;
+  pointer-events: auto;
+}
+
+.wa-tr-preview[data-empty="true"] .wa-tr-preview-hint {
+  color: #8696a0;
+  font-style: italic;
+}
+
+.wa-tr-preview-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #667781;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.wa-tr-preview-content {
+  color: #111b21;
+  font-family: "Segoe UI", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.wa-tr-preview-loading {
+  color: #8696a0;
+  font-style: italic;
+}
+
+.wa-tr-preview-loading::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 2px solid #8696a0;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: wa-tr-spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+.wa-tr-preview-error {
+  color: #d93025;
+  background: #fef2f1;
+  border-color: #fecaca;
+}
+
+@keyframes wa-tr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ====== 暗黑模式适配（WhatsApp Web 支持） ====== */
+body.dark, .dark {
+  /* WhatsApp Web 暗黑模式在 html/body 上加 .dark 类 */
+}
+
+.dark .wa-tr-toolbar,
+.web.dark .wa-tr-toolbar {
+  background: #182229;
+  border-top-color: #2a3942;
+}
+
+.dark .wa-tr-btn,
+.web.dark .wa-tr-btn {
+  background: #2a3942;
+  color: #53bdeb;
+}
+
+.dark .wa-tr-preview,
+.web.dark .wa-tr-preview {
+  background: #2a3942;
+  border-color: #374249;
+  color: #e9edef;
+}
+
+.dark .wa-tr-translation,
+.web.dark .wa-tr-translation {
+  background: rgba(255, 255, 255, 0.04);
+  color: #8696a0;
+  border-left-color: #00a5f4;
+}
+
+.dark .wa-tr-text,
+.web.dark .wa-tr-text {
+  color: #e9edef;
+}
