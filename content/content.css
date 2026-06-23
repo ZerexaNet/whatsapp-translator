@@ -41,13 +41,13 @@
   color: #111b21;
 }
 
-/* ====== 输入框上方的工具栏 ====== */
+/* ====== 输入框下方的工具栏 ====== */
 .wa-tr-toolbar {
   margin: 0 auto;
   padding: 6px 12px 4px;
   max-width: 100%;
   box-sizing: border-box;
-  border-top: 1px solid #e9edef;
+  border-bottom: 1px solid #e9edef;
   background: #f0f2f5;
   font-family: "Segoe UI", "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   /* 强制可点击 + 高层级 + 不被 WhatsApp 遮挡 */
@@ -210,7 +210,7 @@ body.dark, .dark {
 .dark .wa-tr-toolbar,
 .web.dark .wa-tr-toolbar {
   background: #182229;
-  border-top-color: #2a3942;
+  border-bottom-color: #2a3942;
 }
 
 .dark .wa-tr-btn,

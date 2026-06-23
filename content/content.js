@@ -360,9 +360,9 @@
     toolbar.appendChild(buttonsWrap);
     toolbar.appendChild(preview);
 
-    // 插入位置：footer 之前
+    // 插入位置：footer 之后（输入框下面）
     try {
-      footer.parentElement.insertBefore(toolbar, footer);
+      footer.parentElement.insertBefore(toolbar, footer.nextSibling);
     } catch (e) {
       err('工具栏插入失败:', e.message);
       return;
